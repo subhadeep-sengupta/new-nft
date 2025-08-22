@@ -1,0 +1,20 @@
+{
+	"name": "new-nft",
+	"module": "create-collection.ts",
+	"type": "module",
+	"private": true,
+	"devDependencies": {
+		"@types/bun": "latest"
+	},
+	"peerDependencies": {
+		"typescript": "^5.9.2"
+	},
+	"dependencies": {
+		"@metaplex-foundation/mpl-token-metadata": "^3.4.0",
+		"@metaplex-foundation/umi-bundle-defaults": "^0.9.2",
+		"@metaplex-foundation/umi-web3js-adapters": "^1.2.0",
+		"@solana-developers/helpers": "^2.8.1",
+		"gill": "^0.10.3",
+		"solana-kite": "^1.5.4"
+	}
+}
