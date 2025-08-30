@@ -6,6 +6,10 @@ import { generateSigner, keypairIdentity, percentAmount, publicKey } from "@meta
 import { base58 } from "@metaplex-foundation/umi/serializers"
 const connection = new Connection(clusterApiUrl("devnet"))
 
+const COLLECTION_ADDRESS = process.env.COLLECTION_ADDRESS || ""
+
+const NFT_ADDRESS = process.env.NFT_ADDRESS || ""
+
 const user = await getKeypairFromFile()
 
 await airdropIfRequired(
@@ -29,9 +33,9 @@ umi.use(keypairIdentity(umiUser))
 
 console.log("Set up Umi user Instance")
 
-const collectionAddress = publicKey("DDNTSPYhsjqN3Grtg7JR4ijK2rUBVH2mdTceffryvtsx")
+const collectionAddress = publicKey(COLLECTION_ADDRESS)
 
-const nftAddress = publicKey("HWCcJeHqVgSWWTz8RoYieUjrSjGbTfEEdA2zAbV5YiZr")
+const nftAddress = publicKey(NFT_ADDRESS)
 
 
 const transaction = await verifyCollectionV1(umi, {

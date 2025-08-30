@@ -4,6 +4,9 @@ import { airdropIfRequired, getExplorerLink, getKeypairFromFile } from "@solana-
 import { clusterApiUrl, Connection, LAMPORTS_PER_SOL } from "@solana/web3.js"
 import { generateSigner, keypairIdentity, percentAmount, publicKey } from "@metaplex-foundation/umi"
 import { base58 } from "@metaplex-foundation/umi/serializers"
+
+const COLLECTION_ADDRESS = process.env.COLLECTION_ADDRESS || ""
+
 const connection = new Connection(clusterApiUrl("devnet"))
 
 const user = await getKeypairFromFile()
@@ -30,7 +33,7 @@ umi.use(keypairIdentity(umiUser))
 console.log("Set up Umi user Instance")
 
 
-const collectionAddress = publicKey("DDNTSPYhsjqN3Grtg7JR4ijK2rUBVH2mdTceffryvtsx")
+const collectionAddress = publicKey(COLLECTION_ADDRESS)
 
 console.log("Creating NFT...!")
 
